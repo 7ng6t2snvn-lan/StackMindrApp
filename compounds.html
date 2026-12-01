@@ -432,6 +432,7 @@
       var cards = [].slice.call(document.querySelectorAll('.cmp-card'));
       var groups = [].slice.call(document.querySelectorAll('.grp'));
       var noRes = document.getElementById('no-results');
+      var guidesSec = document.querySelector('.guides'); // the "Guides & comparisons" block above the list
 
       // Goal/brand aliases → matched against compound-name substrings, so people can
       // find things by what they want (not just the exact name). Category search is
@@ -592,6 +593,8 @@
       function run(){
         var q = input.value.trim().toLowerCase();
         if (noteEl){ noteEl.hidden = true; noteEl.textContent = ''; }
+        // Collapse the guides/comparisons block while searching so results sit right under the search box.
+        if (guidesSec) guidesSec.style.display = q ? 'none' : '';
         if (!q){ paint(null); return; }
         var tokens = q.split(/\s+/);
         var matched = cards.filter(function(c){ return cardMatches(c, q, tokens); });
